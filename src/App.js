@@ -1,57 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 function App() {
-  const [yourChart] = useState({
-    sun: 'Skorpion',
-    moon: 'Jungfrau',
-    venus: 'Schütze',
-    mars: 'Jungfrau',
-    asc: 'Skorpion',
+  const [yourData, setYourData] = useState({
+    name: "",
+    birthdate: "",
+    birthtime: "",
+    birthplace: "",
   });
 
-  const [partnerData, setPartnerData] = useState({
-    name: '',
-    birthDate: '',
-    birthTime: '',
-    birthPlace: '',
-  });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setYourData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  const [result, setResult] = useState(null);
-
-  function handleMatch() {
-    const mockPartnerChart = {
-      sun: 'Stier',
-      moon: 'Krebs',
-      venus: 'Widder',
-      mars: 'Stier',
-    };
-
-    const emotional = ['Krebs', 'Stier', 'Jungfrau'].includes(mockPartnerChart.moon);
-    const love = ['Schütze', 'Widder', 'Löwe'].includes(mockPartnerChart.venus);
-    const physical = ['Jungfrau', 'Stier'].includes(mockPartnerChart.mars);
-
-    setResult({
-      emotional: emotional ? '❤️ emotional passend' : '⚠️ wenig emotionale Resonanz',
-      love: love ? '💞 gute Liebesdynamik' : '⚠️ schwierige Venus-Kombi',
-      physical: physical ? '🔥 körperlich sehr anziehend' : '🪶 eher ruhige Anziehung',
-    });
-  }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Profil erfolgreich eingereicht!\n(Dies ist nur eine Demo.)");
+  };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif', maxWidth: 600, margin: 'auto' }}>
-      <h1>🔮 AstroMatch Skorpion</h1>
-      <input placeholder='Name' value={partnerData.name} onChange={e => setPartnerData({ ...partnerData, name: e.target.value })} />
-      <input type='date' value={partnerData.birthDate} onChange={e => setPartnerData({ ...partnerData, birthDate: e.target.value })} />
-      <input type='time' value={partnerData.birthTime} onChange={e => setPartnerData({ ...partnerData, birthTime: e.target.value })} />
-      <input placeholder='Geburtsort' value={partnerData.birthPlace} onChange={e => setPartnerData({ ...partnerData, birthPlace: e.target.value })} />
-      <button onClick={handleMatch}>Match analysieren</button>
-      {result && (
-        <div style={{ marginTop: '1rem' }}>
-          <p>{result.emotional}</p>
-          <p>{result.love}</p>
-          <p>{result.physical}</p>
-        </div>
-      )}
+    <div style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
+      <h1>✨ AstroMatch</h1>
+      <p>Trage deine Daten ein und finde heraus, wie gut ihr zusammenpasst!</p>
+      <form onSubmit={handleSubmit} style={{ maxWidth: "400px" }}>
+        <label>Vorname:</label>
+        <input type="text" name="name" value={yourData.name} onChange={handleChange} required />
+
+        <label>Geburtsdatum:</label>
+        <input type="date" name="birthdate" value={yourData.birthdate} onChange={handleChange} required />
+
+        <label>Geburtszeit:</label>
+        <input type="time" name="birthtime" value={yourData.birthtime} onChange={handleChange} required />
+
+        <label>Geburtsort:</label>
+        <input type="text" name="birthplace" value={yourData.birthplace} onChange={handleChange} required />
+
+        <button type="submit">Profil prüfen</button>
+      </form>
     </div>
   );
 }
